@@ -14,10 +14,38 @@ class CourseController extends Controller
         $user = $request->user();
 
         $courses = $user->isAdmin()
-            ? Course::latest()->get()
-            : $user->courses()->latest()->get();
+            ? Course::latest()->orderByDesc('id')->get()
+            : $user->courses()->latest()->orderByDesc('id')->get();
 
         return view('course.list', ['courses' => $courses]);
+    }
+
+    /**
+     * JSON search used by the Fetch code on the course list page.
+     * Same visibility rules as index(): admins see all courses, normal users only their own.
+     */
+    public function search(Request $request)
+    {
+        $request->validate(['search' => 'nullable|string|max:100']);
+
+        $user = $request->user();
+        $term = trim((string) $request->query('search', ''));
+
+        // Authorization is decided by the query itself, so a normal user can never reach another user's rows
+        $query = $user->isAdmin() ? Course::query() : $user->courses();
+
+        if ($term !== '') {
+            // Escape LIKE wildcards so "%" and "_" are searched literally
+            $escaped = addcslashes($term, '\\%_');
+            $query->where('name', 'like', "%{$escaped}%");
+        }
+
+        $courses = $query
+            ->latest()
+            ->orderByDesc('id')
+            ->get(['id', 'name', 'duration', 'fee', 'difficulty', 'is_active']);
+
+        return response()->json(['courses' => $courses]);
     }
 
     public function create()
