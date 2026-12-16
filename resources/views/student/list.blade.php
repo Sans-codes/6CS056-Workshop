@@ -1,32 +1,41 @@
 <x-layouts.app title="Students">
-    <h1>Students</h1>
-    <a href="{{ route('students.create') }}" class="btn">Create Student</a>
-
-    <div class="form-group" style="margin-top: 16px;">
-        <label for="student-search">Search Students</label>
-        <input type="search" id="student-search" placeholder="Search students..." autocomplete="off"
-               style="width: 100%; max-width: 400px; padding: 6px;">
+    <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Students</h1>
+            <p class="mt-1 text-sm text-gray-500">Browse, search and manage the students enrolled at the institute.</p>
+        </div>
+        <a href="{{ route('students.create') }}" class="btn btn-primary w-full sm:w-auto">Create Student</a>
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="student-table-body">
-            {{-- Students will be loaded using Fetch API --}}
-        </tbody>
-    </table>
+    <div class="rounded-lg border border-gray-200 bg-white shadow-sm">
+        <div class="border-b border-gray-200 p-4">
+            <label for="student-search" class="mb-1 block text-sm font-medium text-gray-700">Search Students</label>
+            <input type="search" id="student-search" placeholder="Search students..." autocomplete="off"
+                   class="search-input">
+        </div>
 
-    <div id="student-pagination" class="pagination">
-        <button type="button" id="student-previous" class="btn" disabled>Previous</button>
-        <span id="student-page">Page 1</span>
-        <button type="button" id="student-next" class="btn">Next</button>
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th class="table-th">ID</th>
+                        <th class="table-th">Name</th>
+                        <th class="table-th">Email</th>
+                        <th class="table-th">Phone</th>
+                        <th class="table-th">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="student-table-body">
+                    {{-- Students will be loaded using Fetch API --}}
+                </tbody>
+            </table>
+        </div>
+
+        <div id="student-pagination" class="flex items-center justify-between gap-3 border-t border-gray-200 p-4">
+            <button type="button" id="student-previous" class="btn btn-secondary" disabled>Previous</button>
+            <span id="student-page" class="text-sm text-gray-600">Page 1</span>
+            <button type="button" id="student-next" class="btn btn-secondary">Next</button>
+        </div>
     </div>
 
     @push('scripts')
@@ -42,7 +51,7 @@
             let studentSearchTimeout;     // debounce timer
 
             function studentMessageRow(text) {
-                return `<tr><td colspan="5">${escapeHtml(text)}</td></tr>`;
+                return `<tr><td colspan="5" class="table-td text-center text-gray-500">${escapeHtml(text)}</td></tr>`;
             }
 
             // Returns the HTML for the table body (the PDF version returned undefined when empty)
@@ -54,20 +63,22 @@
                 const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '';
 
                 return data.students.map(student => `
-                    <tr>
-                        <td>${escapeHtml(student.id)}</td>
-                        <td>${escapeHtml(student.name)}</td>
-                        <td>${escapeHtml(student.email)}</td>
-                        <td>${escapeHtml(student.phone || '-')}</td>
-                        <td>
-                            <a href="/students/${encodeURIComponent(student.id)}">View</a>
-                            <a href="/students/${encodeURIComponent(student.id)}/edit">Edit</a>
-                            <form action="/students/${encodeURIComponent(student.id)}" method="POST" class="inline-form"
-                                  onsubmit="return confirm('Are you sure you want to delete this record?')">
-                                <input type="hidden" name="_token" value="${escapeHtml(csrfToken)}" autocomplete="off">
-                                <input type="hidden" name="_method" value="DELETE">
-                                <button type="submit" class="btn">Delete</button>
-                            </form>
+                    <tr class="table-row">
+                        <td class="table-td">${escapeHtml(student.id)}</td>
+                        <td class="table-td">${escapeHtml(student.name)}</td>
+                        <td class="table-td">${escapeHtml(student.email)}</td>
+                        <td class="table-td">${escapeHtml(student.phone || '-')}</td>
+                        <td class="table-td">
+                            <div class="flex items-center gap-3">
+                                <a href="/students/${encodeURIComponent(student.id)}" class="table-link">View</a>
+                                <a href="/students/${encodeURIComponent(student.id)}/edit" class="table-link">Edit</a>
+                                <form action="/students/${encodeURIComponent(student.id)}" method="POST" class="inline"
+                                      onsubmit="return confirm('Are you sure you want to delete this record?')">
+                                    <input type="hidden" name="_token" value="${escapeHtml(csrfToken)}" autocomplete="off">
+                                    <input type="hidden" name="_method" value="DELETE">
+                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 `).join('');

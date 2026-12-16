@@ -1,47 +1,58 @@
 <x-layouts.app title="Courses">
-    <h1>Courses</h1>
-    <a href="{{ route('courses.create') }}" class="btn">Create Course</a>
-
-    <div class="form-group" style="margin-top: 16px;">
-        <label for="course-search">Search Courses</label>
-        <input type="search" id="course-search" placeholder="Search by course name..." autocomplete="off"
-               style="width: 100%; max-width: 400px; padding: 6px;">
+    <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Courses</h1>
+            <p class="mt-1 text-sm text-gray-500">Browse, search and manage the courses offered by the institute.</p>
+        </div>
+        <a href="{{ route('courses.create') }}" class="btn btn-primary w-full sm:w-auto">Create Course</a>
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Duration</th>
-                <th>Fee</th>
-                <th>Difficulty</th>
-                <th>Active</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="course-results">
-            @forelse($courses as $course)
-                <tr>
-                    <td>{{ $course->id }}</td>
-                    <td>{{ $course->name }}</td>
-                    <td>{{ $course->duration }} weeks</td>
-                    <td>{{ number_format($course->fee, 2) }}</td>
-                    <td>{{ $course->difficulty }}</td>
-                    <td>{{ $course->is_active ? 'Yes' : 'No' }}</td>
-                    <td>
-                        <a href="{{ route('courses.show', $course) }}">View</a>
-                        <a href="{{ route('courses.edit', $course) }}">Edit</a>
-                        <x-delete-form :action="route('courses.destroy', $course)" />
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="7">No courses found.</td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+    <div class="rounded-lg border border-gray-200 bg-white shadow-sm">
+        <div class="border-b border-gray-200 p-4">
+            <label for="course-search" class="mb-1 block text-sm font-medium text-gray-700">Search Courses</label>
+            <input type="search" id="course-search" placeholder="Search by course name..." autocomplete="off"
+                   class="search-input">
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th class="table-th">ID</th>
+                        <th class="table-th">Name</th>
+                        <th class="table-th">Duration</th>
+                        <th class="table-th">Fee</th>
+                        <th class="table-th">Difficulty</th>
+                        <th class="table-th">Active</th>
+                        <th class="table-th">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="course-results">
+                    @forelse($courses as $course)
+                        <tr class="table-row">
+                            <td class="table-td">{{ $course->id }}</td>
+                            <td class="table-td">{{ $course->name }}</td>
+                            <td class="table-td">{{ $course->duration }} weeks</td>
+                            <td class="table-td">{{ number_format($course->fee, 2) }}</td>
+                            <td class="table-td">{{ $course->difficulty }}</td>
+                            <td class="table-td">{{ $course->is_active ? 'Yes' : 'No' }}</td>
+                            <td class="table-td">
+                                <div class="flex items-center gap-3">
+                                    <a href="{{ route('courses.show', $course) }}" class="table-link">View</a>
+                                    <a href="{{ route('courses.edit', $course) }}" class="table-link">Edit</a>
+                                    <x-delete-form :action="route('courses.destroy', $course)" />
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="table-td text-center text-gray-500">No courses found.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
 
     @push('scripts')
         <script>
@@ -53,7 +64,7 @@
             let searchController = null; // AbortController of the request in flight
 
             function messageRow(text) {
-                return `<tr><td colspan="7">${escapeHtml(text)}</td></tr>`;
+                return `<tr><td colspan="7" class="table-td text-center text-gray-500">${escapeHtml(text)}</td></tr>`;
             }
 
             function buildTableRow(course) {
@@ -64,22 +75,24 @@
                 });
 
                 return `
-                    <tr>
-                        <td>${escapeHtml(course.id)}</td>
-                        <td>${escapeHtml(course.name)}</td>
-                        <td>${escapeHtml(course.duration)} weeks</td>
-                        <td>${fee}</td>
-                        <td>${escapeHtml(course.difficulty)}</td>
-                        <td>${course.is_active ? 'Yes' : 'No'}</td>
-                        <td>
-                            <a href="/courses/${encodeURIComponent(course.id)}">View</a>
-                            <a href="/courses/${encodeURIComponent(course.id)}/edit">Edit</a>
-                            <form action="/courses/${encodeURIComponent(course.id)}" method="POST" class="inline-form"
-                                  onsubmit="return confirm('Are you sure you want to delete this record?')">
-                                <input type="hidden" name="_token" value="${escapeHtml(csrfToken)}" autocomplete="off">
-                                <input type="hidden" name="_method" value="DELETE">
-                                <button type="submit" class="btn">Delete</button>
-                            </form>
+                    <tr class="table-row">
+                        <td class="table-td">${escapeHtml(course.id)}</td>
+                        <td class="table-td">${escapeHtml(course.name)}</td>
+                        <td class="table-td">${escapeHtml(course.duration)} weeks</td>
+                        <td class="table-td">${fee}</td>
+                        <td class="table-td">${escapeHtml(course.difficulty)}</td>
+                        <td class="table-td">${course.is_active ? 'Yes' : 'No'}</td>
+                        <td class="table-td">
+                            <div class="flex items-center gap-3">
+                                <a href="/courses/${encodeURIComponent(course.id)}" class="table-link">View</a>
+                                <a href="/courses/${encodeURIComponent(course.id)}/edit" class="table-link">Edit</a>
+                                <form action="/courses/${encodeURIComponent(course.id)}" method="POST" class="inline"
+                                      onsubmit="return confirm('Are you sure you want to delete this record?')">
+                                    <input type="hidden" name="_token" value="${escapeHtml(csrfToken)}" autocomplete="off">
+                                    <input type="hidden" name="_method" value="DELETE">
+                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 `;

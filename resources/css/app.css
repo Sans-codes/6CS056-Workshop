@@ -1,9 +1,41 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+@layer components {
+    .btn {
+        @apply inline-flex cursor-pointer items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .btn-primary {
+        @apply bg-blue-600 text-white hover:bg-blue-700;
+    }
+    .btn-secondary {
+        @apply border border-gray-300 bg-white text-gray-700 hover:bg-gray-50;
+    }
+    .btn-danger {
+        @apply border border-red-300 bg-white text-red-700 hover:bg-red-50;
+    }
+
+    .data-table {
+        @apply w-full min-w-[640px] border-collapse text-left text-sm;
+    }
+    .data-table thead {
+        @apply border-b border-gray-200 bg-gray-50 text-xs uppercase tracking-wide text-gray-500;
+    }
+    .table-th {
+        @apply whitespace-nowrap px-4 py-3 font-semibold;
+    }
+    .table-row {
+        @apply border-b border-gray-200 last:border-b-0 hover:bg-gray-50;
+    }
+    .table-td {
+        @apply whitespace-nowrap px-4 py-3 text-gray-900;
+    }
+    .table-link {
+        @apply font-medium text-blue-600 hover:text-blue-800 hover:underline;
+    }
+    .search-input {
+        @apply block w-full max-w-sm rounded-md border border-gray-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500;
+    }
 }
