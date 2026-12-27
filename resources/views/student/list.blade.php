@@ -42,7 +42,8 @@
         <script>
             const studentSearch = document.querySelector('#student-search');
             const studentTableBody = document.querySelector('#student-table-body');
-            const studentsUrl = @json(route('students.data', [], false));
+            const studentsUrl = @json(route('students.data'));
+            const studentBaseUrl = @json(url('/students'));
 
             // Pagination state
             let currentStudentPage = 1;
@@ -70,9 +71,9 @@
                         <td class="table-td">${escapeHtml(student.phone || '-')}</td>
                         <td class="table-td">
                             <div class="flex items-center gap-3">
-                                <a href="/students/${encodeURIComponent(student.id)}" class="table-link">View</a>
-                                <a href="/students/${encodeURIComponent(student.id)}/edit" class="table-link">Edit</a>
-                                <form action="/students/${encodeURIComponent(student.id)}" method="POST" class="inline"
+                                <a href="${studentBaseUrl}/${encodeURIComponent(student.id)}" class="table-link">View</a>
+                                <a href="${studentBaseUrl}/${encodeURIComponent(student.id)}/edit" class="table-link">Edit</a>
+                                <form action="${studentBaseUrl}/${encodeURIComponent(student.id)}" method="POST" class="inline"
                                       onsubmit="return confirm('Are you sure you want to delete this record?')">
                                     <input type="hidden" name="_token" value="${escapeHtml(csrfToken)}" autocomplete="off">
                                     <input type="hidden" name="_method" value="DELETE">

@@ -58,7 +58,8 @@
         <script>
             const searchInput = document.querySelector('#course-search');
             const courseResults = document.querySelector('#course-results');
-            const searchUrl = @json(route('courses.search', [], false));
+            const searchUrl = @json(route('courses.search'));
+            const courseBaseUrl = @json(url('/courses'));
 
             let searchTimeout;           // debounce timer
             let searchController = null; // AbortController of the request in flight
@@ -84,9 +85,9 @@
                         <td class="table-td">${course.is_active ? 'Yes' : 'No'}</td>
                         <td class="table-td">
                             <div class="flex items-center gap-3">
-                                <a href="/courses/${encodeURIComponent(course.id)}" class="table-link">View</a>
-                                <a href="/courses/${encodeURIComponent(course.id)}/edit" class="table-link">Edit</a>
-                                <form action="/courses/${encodeURIComponent(course.id)}" method="POST" class="inline"
+                                <a href="${courseBaseUrl}/${encodeURIComponent(course.id)}" class="table-link">View</a>
+                                <a href="${courseBaseUrl}/${encodeURIComponent(course.id)}/edit" class="table-link">Edit</a>
+                                <form action="${courseBaseUrl}/${encodeURIComponent(course.id)}" method="POST" class="inline"
                                       onsubmit="return confirm('Are you sure you want to delete this record?')">
                                     <input type="hidden" name="_token" value="${escapeHtml(csrfToken)}" autocomplete="off">
                                     <input type="hidden" name="_method" value="DELETE">
